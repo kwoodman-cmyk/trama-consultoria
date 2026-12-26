@@ -104,7 +104,7 @@ details li>a{display:grid;place-items:center;min-height:44px;border-radius:99px;
 .proy{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #33414f}
 .proy li{min-height:230px;padding:26px 16px;border-bottom:1px solid #33414f;grid-template-rows:110px auto}.proy li:not(:nth-child(3n)){border-right:1px solid #33414f}
 .muro{display:grid;grid-template-columns:repeat(6,1fr);gap:46px 40px;padding:64px 0}
-.plat{display:flex;flex-wrap:wrap;align-items:center;gap:26px 60px;border-top:1px solid #33414f;padding-top:40px}.plat h3{color:#fff;font-size:1.7rem}.plat ul{display:flex;flex-wrap:wrap;gap:26px 60px;align-items:center}.plat b{font-size:1.7rem;color:#fff;letter-spacing:.02em}
+.plat{display:flex;flex-wrap:wrap;align-items:center;gap:26px 60px;border-top:1px solid #33414f;padding-top:40px}.plat h3{color:#fff;font-size:1.7rem}.plat ul{display:flex;flex-wrap:wrap;gap:16px 16px;align-items:center}.plat b{font-size:1.7rem;color:#fff;letter-spacing:.02em}
 .aliados ul{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}.aliados li{grid-template-rows:70px auto;gap:10px;color:#fff;font-size:1rem}.aliados li img{zoom:.5}
 
 .cierre{background:var(--t);color:var(--m);padding:clamp(48px,5.5vw,80px) 0 40px}
@@ -148,3 +148,10 @@ footer{background:var(--m);color:var(--c);padding:40px 0}footer .ancho{display:f
  .casos .ancho>div{display:contents}.casos .ancho{gap:0}.casos figure{order:1;margin-top:26px}.casos dl{order:2;margin-top:30px}
  .casos figure img{aspect-ratio:5/4;object-fit:cover;object-position:0 0}
 }
+
+/* Plataformas propias: blanco en reposo, su color real al acercar el cursor */
+.plat a{display:grid;place-items:center;min-height:72px;padding:0 22px;border-radius:14px;transition:background .25s,transform .25s}
+.plat a img{filter:brightness(0) invert(1);transition:filter .25s}.plat li>b{padding:0 22px}
+.plat a:is(:hover,:focus-visible){background:#fff;transform:translateY(-3px)}.plat a:is(:hover,:focus-visible) img{filter:none}
+@media(hover:none){.plat a{background:#fff}.plat a img{filter:none}}
+@media(max-width:640px){.plat ul{flex-direction:column;align-items:stretch;width:100%}.plat li>b{display:block;text-align:center}}
