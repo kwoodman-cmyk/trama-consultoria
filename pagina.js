@@ -113,6 +113,13 @@ document.querySelectorAll('[data-caso]').forEach(b=>b.addEventListener('click',(
   requestAnimationFrame(mv);
 }));
 
+/* Menú: se contrae al bajar y vuelve al subir */
+const barra=$('barra'),abre=$('abre');let ya=scrollY,fija=null;
+const menu=c=>{barra.classList.toggle('corto',c);abre.setAttribute('aria-expanded',!c)};
+addEventListener('scroll',()=>{const y=scrollY,d=y-ya;if(y<80){fija=null;menu(false);ya=y;return}
+  if(Math.abs(d)<8)return;ya=y;if(fija!==null){if(Math.abs(y-fija)<160)return;fija=null}menu(d>0)},{passive:true});
+abre.addEventListener('click',()=>{fija=scrollY;menu(false);barra.querySelector('nav a').focus({preventScroll:true})});
+
 /* Cifras */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const d=e.target,n=+d.dataset.n,s=d.dataset.s||'',i=performance.now();
   const c=a=>{const p=cl((a-i)/1100);d.textContent=Math.round(n*(1-(1-p)**3))+s;if(p<1)requestAnimationFrame(c)};requestAnimationFrame(c)}),{threshold:.4});
