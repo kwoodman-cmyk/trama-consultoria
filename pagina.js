@@ -13,39 +13,50 @@ const lienzo=c=>{const o={c,x:c.getContext('2d'),w:0,h:0,ve:true};
   const ro=new ResizeObserver(m);ro.observe(c);m();const io=new IntersectionObserver(e=>{o.ve=e[0].isIntersecting;sucio=true});io.observe(c);return o};
 let sucio=true;
 
-/* 1. Retrato tejido */
-const F=100,C=220,dat=Uint8Array.from(atob(window.RETRATO),c=>c.charCodeAt(0));
+/* 1. Portada: los hilos de cada área forman una decisión */
+const F=100,C=220,dat=new Uint8Array(F*C),visto=new Uint8Array(F*C);
+{ // Esfera tejida con un visto bueno: el valor es el grosor del hilo en cada punto
+  const seg=(x,y,a,b,c,d)=>{const u=c-a,v=d-b,h=cl(((x-a)*u+(y-b)*v)/(u*u+v*v));return Math.hypot(x-a-h*u,y-b-h*v)};
+  for(let f=0;f<F;f++)for(let i=0;i<C;i++){const X=(i/(C-1)-.5)*380/300,Y=(f+.5)/F-.5,q=Math.hypot(X,Y)/.485;if(q>=1)continue;
+    const nz=Math.sqrt(1-q*q),luz=cl(-X/.485*.5-Y/.485*.6+nz*.62),e=Math.min(seg(X,Y,-.23,.03,-.07,.18),seg(X,Y,-.07,.18,.24,-.17));
+    if(e<.05)visto[f*C+i]=255;else if(e>.078)dat[f*C+i]=255*cl(.16+.84*Math.pow(1-luz,1.15))}
+}
 const H=lienzo($('hilos')),fil=Array.from({length:F},()=>[az(),az()*6.3,2+az()*5,az()*6.3,6+az()*9,az()*2-1,az()]);
 let ini=null,mx=-999,my=-999,rx=0,ry=0;
 const heroe=$('inicio');
 heroe.addEventListener('pointermove',e=>{const r=heroe.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;sucio=true});
 heroe.addEventListener('pointerleave',()=>{mx=my=-999;sucio=true});
 const LLAMA=71;
-function retrato(orden){
+// Cada área de la empresa es un haz de hilos que entra desde el borde
+const haz=(f,px,x0,pw,w,h,yb)=>{
+  if(w<901)return yb;const u=cl(1-(px>w/2?w-px:px)/(x0+pw*.12)),n=f<F/2?0:1;
+  return mez(yb,h*[.46,.8][n]+(f-(n+.5)*F/2)*.5,sua(cl(u*1.12)))};
+function esfera(orden){
   const{x,w,h}=H;x.clearRect(0,0,w,h);
-  const movil=w<641,ph=movil?Math.min(h*.6,w*.92):Math.min(h*.63,w*.6),pw=ph*380/300,x0=(w-pw)/2,y0=h-ph,s=ph/F;
-  const ex=Math.ceil(x0/14),paso=movil?2:1;
+  const movil=w<641,ph=movil?Math.min(h*.44,w*.78):Math.min(h*.56,w*.6),pw=ph*380/300,x0=(w-pw)/2,y0=h-ph-h*(movil?.13:.045),s=ph/F;
+  const ex=Math.ceil(x0/(14)),paso=movil?2:1;
   for(let f=0;f<F;f++){
     const[a,b,c,d,e,g,k]=fil[f],p=tramo(orden,k*.35,.62+k*.38),rojo=f===LLAMA,yb=y0+(f+.5)*s;
-    const amp=(1-p)*h*(.16+.2*a),yf=(px)=>{const u=px/w;let y=yb+(1-p)*g*h*.2+amp*(Math.sin(u*c+b+t*.5)*.8+Math.sin(u*e+d-t*.35)*.45);
+    const amp=(1-p)*h*(.16+.2*a),yf=(px)=>{const u=px/w;let y=haz(f,px,x0,pw,w,h,yb)+(1-p)*g*h*.2+amp*(Math.sin(u*c+b+t*.5)*.8+Math.sin(u*e+d-t*.35)*.45);
       y+=p*Math.sin(u*9+t*.9+f*.13)*.7;
       const dx=px-mx,dy=yb-my,q=dx*dx+dy*dy;if(q<16000)y+=Math.sign(dy||1)*22*Math.exp(-q/3600);return y};
     x.beginPath();
     // hebra completa, muy fina
     for(let i=-1;i<=ex*2+40;i++){const px=i*w/(ex*2+39);i<0?x.moveTo(0,yf(0)):x.lineTo(px,yf(px))}
-    x.strokeStyle=rojo?'#D95B26':'#111D29';x.globalAlpha=rojo?1:mez(.42,.09,p);x.lineWidth=rojo?2.4:.8;x.stroke();
-    // cuerpo del retrato: el grosor dibuja la luz
+    x.strokeStyle=rojo?'#D95B26':'#111D29';x.globalAlpha=rojo?1:mez(.42,.15,p);x.lineWidth=rojo?2.4:.8;x.stroke();
+    // cuerpo de la esfera: el grosor dibuja la luz
     if(p>.02){x.globalAlpha=1;x.fillStyle=rojo?'#D95B26':'#111D29';x.beginPath();const ar=[];
       for(let i=0;i<C;i+=paso){const px=x0+i*pw/(C-1),y=yf(px),g2=dat[f*C+i]/255*s*.54*p;ar.push(px,y+g2);i?x.lineTo(px,y-g2):x.moveTo(px,y-g2)}
-      for(let i=ar.length-2;i>=0;i-=2)x.lineTo(ar[i],ar[i+1]);x.fill()}
+      for(let i=ar.length-2;i>=0;i-=2)x.lineTo(ar[i],ar[i+1]);x.fill();
+      x.fillStyle='#D95B26';x.beginPath();for(let i=0;i<C;i+=1){if(!visto[f*C+i])continue;const px=x0+i*pw/(C-1),y=yf(px),g2=s*.5*p;x.rect(px,y-g2,pw/(C-1)+.4,g2*2)}x.fill()}
   }
   x.globalAlpha=1;
 }
 const tj=[...document.querySelectorAll('.tj')];
 function tarjetas(orden){
   rx+=((mx<0?0:mx/H.w-.5)-rx)*.07;ry+=((mx<0?0:my/H.h-.5)-ry)*.07;
-  tj.forEach((e,i)=>{const z=+e.dataset.z,p=quieto?1:tramo(orden,.6+i*.07,.78+i*.07);e.style.opacity=p;
-    e.style.transform=`perspective(900px) translate3d(${rx*z*-2}px,${ry*z*-2+Math.sin(t*.8+i*1.7)*6+(1-p)*50}px,0) rotateY(${rx*14}deg) rotateZ(${[-4,4,3,-3][i]}deg)`});
+  tj.forEach((e,i)=>{const z=+e.dataset.z,p=quieto?1:tramo(orden,.6+i*.05,.76+i*.05);e.style.opacity=p;
+    e.style.transform=`perspective(900px) translate3d(${rx*z*-2}px,${ry*z*-2+Math.sin(t*.8+i*1.7)*6+(1-p)*50}px,0) rotateY(${rx*14}deg) rotateZ(${(e.classList.contains('nodo')?0:[-4,4,3,-3][i%4])}deg)`});
 }
 
 /* 2. Del enredo a la trama, con el scroll */
@@ -85,7 +96,7 @@ function cuadro(a){
   const dt=Math.min(.05,(a-ult)/1000);ult=a;
   ini??=a;const o=orden(),anim=!pausado;
   if(anim)t+=dt;
-  if(H.ve&&(anim||o<1||sucio||listoAntes<1)){retrato(o);tarjetas(o)}
+  if(H.ve&&(anim||o<1||sucio||listoAntes<1)){esfera(o);tarjetas(o)}
   listoAntes=o;
   if(T.ve&&(anim||sucio))tela();
   if(sucio){scroll();pantallas()}

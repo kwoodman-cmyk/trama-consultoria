@@ -157,3 +157,12 @@ footer{background:var(--m);color:var(--c);padding:40px 0}footer .ancho{display:f
 @media(max-width:640px){.plat ul{flex-direction:column;align-items:stretch;width:100%}}
 .plat a:has(b){display:flex;justify-content:center;gap:12px;text-decoration:none}.plat a b{transition:color .25s}.plat a:is(:hover,:focus-visible) b{color:var(--m)}
 @media(hover:none){.plat a b{color:var(--m)}}
+
+/* Portada: áreas de la empresa, origen de los hilos */
+.nodo{position:absolute;margin-top:-22px;background:var(--m);color:#fff;border-radius:99px;padding:9px 18px;font-weight:600;font-size:1.05rem;will-change:transform}
+.n1,.n3{top:46%}.n2,.n4{top:80%}.n1,.n2{left:3.2%}.n3,.n4{right:3.2%}
+.hero .a{left:17%;top:57%}.hero .b{right:16%;top:56%}
+@media(max-width:900px){.hero .a,.hero .b{display:none}.nodo{margin:0;font-size:.95rem;padding:7px 13px}
+ .n1,.n2{left:12px}.n3,.n4{right:12px}.n1,.n3{top:39%}.n2,.n4{top:auto;bottom:9%}}
+@media(min-width:901px) and (max-width:1240px){.hero .a{left:3.2%}.hero .b{right:3.2%}}
+@media(max-width:640px) and (max-height:760px){.n1,.n3{top:47%}}

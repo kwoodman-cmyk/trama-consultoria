@@ -5,7 +5,7 @@ Sitio estático de tramaconsultora.com (HTML, CSS y JavaScript, sin compilación
 - `index.html`: textos, servicios y precios. Los mensajes de WhatsApp van en el atributo `data-wa` de cada enlace.
 - `estilos.css`: diseño.
 - `pagina.js`: animación, demostración y contacto.
-- `retrato.js`: el retrato de la portada, convertido en hilos.
+- La portada (esfera tejida con el visto bueno) se dibuja en `pagina.js`, sin imágenes.
 - `img/` y `fonts/`: imágenes, logos y fuentes de la página actual (Source Serif 4 y Source Sans 3, licencia SIL Open Font License 1.1).
 - `assets/`: archivos de la web anterior. **No borrar:** la firma de correo carga sus logos desde `tramaconsultora.com/assets/`.
 
