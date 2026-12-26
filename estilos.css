@@ -151,7 +151,9 @@ footer{background:var(--m);color:var(--c);padding:40px 0}footer .ancho{display:f
 
 /* Plataformas propias: blanco en reposo, su color real al acercar el cursor */
 .plat a{display:grid;place-items:center;min-height:72px;padding:0 22px;border-radius:14px;transition:background .25s,transform .25s}
-.plat a img{filter:brightness(0) invert(1);transition:filter .25s}.plat li>b{padding:0 22px}
+.plat a img{filter:brightness(0) invert(1);transition:filter .25s}
 .plat a:is(:hover,:focus-visible){background:#fff;transform:translateY(-3px)}.plat a:is(:hover,:focus-visible) img{filter:none}
 @media(hover:none){.plat a{background:#fff}.plat a img{filter:none}}
-@media(max-width:640px){.plat ul{flex-direction:column;align-items:stretch;width:100%}.plat li>b{display:block;text-align:center}}
+@media(max-width:640px){.plat ul{flex-direction:column;align-items:stretch;width:100%}}
+.plat a:has(b){display:flex;justify-content:center;gap:12px;text-decoration:none}.plat a b{transition:color .25s}.plat a:is(:hover,:focus-visible) b{color:var(--m)}
+@media(hover:none){.plat a b{color:var(--m)}}
