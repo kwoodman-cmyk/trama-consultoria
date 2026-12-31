@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AutoconsultorIA: ¿su empresa necesita IA? | TRAMA</title>
+<meta name="claude:search" content="Autoconsultoría interactiva para empresas: la persona deja su contacto, responde siete preguntas de un toque y recibe el diseño de cómo debería funcionar su proceso, con lo que resuelve una regla, lo que propone la IA y lo que decide una persona. Luego prueba el diseño con tres casos. Fondo marfil, azul tinta y terracota, con un hilo que se desenreda. También: diagnóstico de IA, consultor automático.">
+<meta name="description" content="Siete preguntas y un diseño: qué resuelve una regla, qué propone la IA y qué decide una persona en su empresa. Autoconsultoría de TRAMA Consultora.">
+<meta name="theme-color" content="#F6F5F1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111D29'/%3E%3Cpath d='M6 8h15v4h-5v13h-5V12H6z' fill='%23fff'/%3E%3Ccircle cx='23.5' cy='22.5' r='3' fill='%23D95B26'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://tramaconsultora.com/autoconsultoria">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_PE">
+<meta property="og:site_name" content="TRAMA Consultora">
+<meta property="og:title" content="AutoconsultorIA: ¿su empresa necesita IA?">
+<meta property="og:description" content="Siete preguntas y se lleva el diseño de cómo debería funcionar su proceso, con IA o sin ella.">
+<meta property="og:url" content="https://tramaconsultora.com/autoconsultoria">
+<meta property="og:image" content="https://tramaconsultora.com/autoconsultoria/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/autoconsultoria/estilos.css">
+</head>
+<body>
+<div id="inicio" class="inicio">
+  <header class="tope"><a href="https://tramaconsultora.com/"><img src="/autoconsultoria/img/trama-logo-corto.png" width="790" height="128" alt="TRAMA, ir a la página principal"></a><button class="enlace" data-ir="ejemplo" type="button">Ver un ejemplo</button></header>
+  <main>
+    <section class="portada">
+      <h1 aria-label="AutoconsultorIA">Autoconsultor<b>IA</b></h1>
+      <svg id="madeja" role="img" aria-label="Un hilo enredado que se ordena hasta llegar a una decisión"></svg>
+      <div class="abajo">
+        <p>Cuéntenos qué le quita tiempo. Le mostramos cómo debería funcionar, con IA o sin ella.</p>
+        <div class="acciones"><button class="boton" data-ir="empezar" type="button" id="empezar">Empezar</button><button class="enlace" data-ir="video" type="button">Ver el video de 40 segundos</button><small>Gratis. Sus datos y siete preguntas de un toque.</small></div>
+      </div>
+    </section>
+    <section class="video" id="video"><div class="ancho"><div class="cine" id="cine">
+      <button type="button" class="tapa" data-ir="video" aria-label="Reproducir el video, 40 segundos, con sonido"><picture><source media="(max-width:759px)" srcset="/autoconsultoria/video/portada-vertical.jpg" width="720" height="1280"><img src="/autoconsultoria/video/portada-horizontal.jpg" width="1280" height="720" alt=""></picture><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
+    </div></div></section>
+    <section class="salidas"><div class="ancho">
+      <h2>Se lleva un diseño, no un informe</h2>
+      <ul class="tres">
+        <li><b>Una regla</b>resuelve lo que siempre es igual.</li>
+        <li><b>La IA</b>propone solo donde la regla no alcanza.</li>
+        <li><b>Una persona</b>tiene la última palabra.</li>
+      </ul>
+      <p>Al final lo prueba con tres casos y ve quién decide en cada uno. Si no le conviene, también se lo decimos.</p>
+      <button class="boton claro" data-ir="empezar" type="button">Empezar</button>
+    </div></section>
+  </main>
+  <footer><div class="ancho"><img src="/autoconsultoria/img/trama-logo-oficial-negativo.png" width="1443" height="128" loading="lazy" alt="TRAMA. Consultora de transformación digital">
+  <p>Método propio de TRAMA. Para el costo de revisar y mantener se consultó la guía de Álvaro Pescador, Made to Scale.</p>
+  <p>Grupo Woodman &amp; Asociados · MERCARITEC E.I.R.L. · Lima, Perú</p></div></footer>
+</div>
+<div id="app" class="app" hidden>
+  <aside>
+    <div class="fila"><button class="logo" data-ir="inicio" type="button" aria-label="Salir al inicio"><img src="/autoconsultoria/img/trama-logo-corto.png" width="790" height="128" alt="TRAMA"></button><span id="cuenta"></span></div>
+    <svg id="hilo" aria-hidden="true"></svg>
+    <dl id="ficha"></dl>
+  </aside>
+  <main id="paso"></main>
+</div>
+<script src="/autoconsultoria/reglas.js"></script>
+<script src="/autoconsultoria/app.js"></script>
+</body>
+</html>
